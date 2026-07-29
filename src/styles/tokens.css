@@ -1,0 +1,30 @@
+:root {
+  /* Colors */
+  --c-oxblood: #4A0E10;
+  --c-maroon: #5B1414;
+  --c-page: #0D0304;
+  --c-bone: #EDE4D3;
+  --c-jade: #3B6B4A;
+  --c-amber: #E6BE4A;
+  --c-terracotta: #B4552E;
+  --c-brass: #B08D57;
+  --c-jungle: #213E2A;
+
+  /* Type */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Jost', system-ui, -apple-system, sans-serif;
+
+  /* Spacing scale */
+  --space-2xs: .25rem;
+  --space-xs: .5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: 7vw;
+}

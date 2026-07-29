@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Depth-push transition — preview</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { background: #0d0304; color: #EDE4D3; font-family: Georgia, "Playfair Display", serif; }
+  /* Drives scroll length: N slides × one viewport each. */
+  .scroll { height: 600vh; }
+  /* Fixed stage holds all slides stacked; only transforms change. */
+  .stage { position: fixed; inset: 0; height: 100vh; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    will-change: transform, opacity, filter; backface-visibility: hidden;
+  }
+  .card {
+    width: min(78vw, 880px); height: min(70vh, 600px); border-radius: 22px;
+    display: grid; place-items: center; align-content: center; gap: 1.1rem;
+    box-shadow: 0 50px 130px rgba(0,0,0,.65); border: 1px solid rgba(176,141,87,.45);
+  }
+  .num { font-size: clamp(4rem, 15vw, 11rem); line-height: .9; letter-spacing: .04em; }
+  .lbl { font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: .42em; font-size: .78rem; opacity: .85; }
+  .hint {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 999;
+    font-family: system-ui, sans-serif; font-size: .68rem; letter-spacing: .34em; text-transform: uppercase; opacity: .5;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="scroll"></div>
+<div class="hint">scroll ↓ — depth push (next rises from back, current recedes)</div>
+
+<script>
+  const N = 6;
+  const palette = [
+    ['#3B6B4A', '#213E2A'], ['#B4552E', '#5B1414'], ['#4A0E10', '#0d0304'],
+    ['#B08D57', '#4A0E10'], ['#3B6B4A', '#0d0304'], ['#5B1414', '#B4552E'],
+  ];
+  const stage = document.getElementById('stage');
+  const slides = [];
+  for (let i = 0; i < N; i++) {
+    const s = document.createElement('div');
+    s.className = 'slide';
+    s.innerHTML = `<div class="card" style="background:radial-gradient(120% 120% at 50% 28%, ${palette[i][0]}, ${palette[i][1]})">
+      <div class="num">0${i + 1}</div><div class="lbl">Section 0${i + 1}</div></div>`;
+    stage.appendChild(s);
+    slides.push(s);
+  }
+
+  function update() {
+    const p = window.scrollY / window.innerHeight; // 0 .. N-1
+    slides.forEach((s, i) => {
+      const d = i - p;
+      let scale = 0.85, opacity = 0, blur = 8;
+      if (d > -1 && d <= 0) {
+        // Current / outgoing — recedes back, shrinks, blurs, fades.
+        const f = -d;                 // 0 (front) → 1 (gone)
+        scale = 1 - 0.18 * f;
+        opacity = 1 - f;
+        blur = 12 * f;
+      } else if (d > 0 && d < 1) {
+        // Incoming — emerges from the back, grows to front, fades in.
+        const f = d;                  // 0 (arrived) → 1 (far back)
+        scale = 1 - 0.15 * f;
+        opacity = 1 - f;
+        blur = 9 * f;
+      }
+      s.style.transform = `scale(${scale})`;
+      s.style.opacity = opacity;
+      s.style.filter = `blur(${blur}px)`;
+      s.style.zIndex = String(N - i); // earlier slide paints over the one rising behind it
+    });
+  }
+
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
+</script>
+</body>
+</html>

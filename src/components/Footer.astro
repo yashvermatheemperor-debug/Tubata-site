@@ -1,0 +1,94 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__brand">
+    <img src="/img/logo-mark.png" alt="TUBATA" width="120" height="120" />
+  </div>
+
+  <div class="container site-footer__grid">
+    <address class="site-footer__address">
+      <p>402, 4th Floor, RCUBE Central Mall (Monad Mall), Pitampura, New Delhi 110034</p>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=TUBATA+RCUBE+Central+Mall+Pitampura+New+Delhi+110034"
+        rel="noopener"
+        target="_blank"
+      >Find us on Google Maps</a>
+    </address>
+
+    <div class="site-footer__hours">
+      <h2 class="site-footer__label">Hours</h2>
+      <p>Mon–Sun 12:00 PM – 12:30 AM (to 1:00 AM weekends)</p>
+    </div>
+
+    <div class="site-footer__contact">
+      <h2 class="site-footer__label">Contact</h2>
+      <p><a href="tel:+919211262640">+91 9211262640</a></p>
+      <p><a href="tel:+919211262620">+91 9211262620</a></p>
+      <p><a href="https://www.instagram.com/tubata.india/" rel="noopener" target="_blank">@tubata.india</a></p>
+    </div>
+  </div>
+
+  <p class="site-footer__credit container">Crafted for TUBATA &middot; {year}</p>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--c-oxblood);
+    color: var(--c-bone);
+    padding-block: var(--space-3xl);
+  }
+
+  .site-footer__brand {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .site-footer__brand img {
+    height: 96px;
+    width: auto;
+    display: block;
+    opacity: .92;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .site-footer__label {
+    font-family: var(--font-sans);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-weight: 500;
+    margin-bottom: var(--space-xs);
+  }
+
+  .site-footer__address p {
+    margin-bottom: var(--space-xs);
+  }
+
+  .site-footer__address a,
+  .site-footer__contact a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .site-footer__hours p,
+  .site-footer__contact p {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .site-footer__credit {
+    margin-top: var(--space-2xl);
+    font-size: .75rem;
+    opacity: .55;
+  }
+
+  @media (min-width: 760px) {
+    .site-footer__grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cinematic transitions — reel</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }    /* rest always lands on a full slide, never mid-transition */
+  html, body { background: #0d0304; color: #EDE4D3; font-family: Georgia, "Playfair Display", serif; }
+  .snap-pt { height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; }
+  .stage { position: fixed; inset: 0; height: 100vh; overflow: hidden; }
+  .slide { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform, opacity, filter, clip-path; backface-visibility: hidden; }
+  .card {
+    width: min(80vw, 900px); height: min(72vh, 620px); border-radius: 22px;
+    display: grid; place-items: center; align-content: center; gap: 1rem;
+    box-shadow: 0 50px 130px rgba(0,0,0,.65); border: 1px solid rgba(176,141,87,.45);
+  }
+  .num { font-size: clamp(4rem, 15vw, 11rem); line-height: .9; }
+  .lbl { font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: .42em; font-size: .78rem; opacity: .85; }
+  .hud {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 9999; text-align: center;
+    font-family: system-ui, sans-serif; pointer-events: none;
+  }
+  .hud .t { font-size: 1rem; letter-spacing: .34em; text-transform: uppercase; color: #E6BE4A; }
+  .hud .s { margin-top: 6px; font-size: .64rem; letter-spacing: .28em; text-transform: uppercase; opacity: .55; }
+  .dots { position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(237,228,211,.25); transition: background .3s, transform .3s; }
+  .dots i.on { background: #E6BE4A; transform: scale(1.4); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="snap" id="snap"></div>
+<div class="hud"><div class="t" id="tname">—</div><div class="s">scroll ↓ · each step is a different transition</div></div>
+<div class="dots" id="dots"></div>
+
+<script>
+  const palette = [
+    ['#3B6B4A','#213E2A'], ['#B4552E','#5B1414'], ['#4A0E10','#0d0304'],
+    ['#B08D57','#4A0E10'], ['#3B6B4A','#0d0304'], ['#5B1414','#B4552E'],
+    ['#E6BE4A','#B4552E'], ['#213E2A','#0d0304'],
+  ];
+  // transition[i] runs between slide i and i+1
+  const TRANS = [
+    ['Dissolve + Ken Burns', 'filmic cross-dissolve with a slow push-in'],
+    ['Depth push',           'current recedes + blurs back; next grows in from the back'],
+    ['Iris reveal',          'next opens through an expanding circle'],
+    ['Curtain rise',         'next panel slides up and covers, current dims back'],
+    ['Portal zoom',          'camera pushes through current; next blooms from centre'],
+    ['Rack focus',           'focus pulls — current blurs out, next snaps sharp'],
+    ['Shutter split',        'next opens from the centre line outward'],
+  ];
+  const N = palette.length;
+  const stage = document.getElementById('stage');
+  const snap = document.getElementById('snap');
+  const dotsWrap = document.getElementById('dots');
+  const slides = [];
+  for (let i = 0; i < N; i++) {
+    const s = document.createElement('div');
+    s.className = 'slide';
+    s.innerHTML = `<div class="card" style="background:radial-gradient(120% 120% at 50% 28%, ${palette[i][0]}, ${palette[i][1]})">
+      <div class="num">0${i+1}</div><div class="lbl">Section 0${i+1}</div></div>`;
+    stage.appendChild(s); slides.push(s);
+    const pt = document.createElement('div'); pt.className = 'snap-pt'; snap.appendChild(pt); // scroll length + snap target
+    const d = document.createElement('i'); dotsWrap.appendChild(d);
+  }
+  const dots = [...dotsWrap.children];
+
+  const reset = (s) => { s.style.cssText += ''; s.style.opacity = '0'; s.style.transform = 'none'; s.style.filter = 'none'; s.style.clipPath = 'none'; s.style.zIndex = '0'; };
+  const set = (s, { o=1, sc=1, bl=0, clip='none', z=1, x=0, y=0 } = {}) => {
+    s.style.opacity = o; s.style.filter = bl ? `blur(${bl}px)` : 'none';
+    s.style.transform = `translate(${x}%, ${y}%) scale(${sc})`;
+    s.style.clipPath = clip; s.style.zIndex = String(z);
+  };
+  const ease = (t) => t*t*(3 - 2*t); // smoothstep
+
+  // Each fn styles outgoing (a) and incoming (b) for progress f in [0,1].
+  const FX = [
+    // 0 Dissolve + Ken Burns
+    (a,b,f)=>{ set(a,{o:1-f, sc:1+0.08*f, z:2}); set(b,{o:f, sc:1.1-0.1*f, z:1}); },
+    // 1 Depth push
+    (a,b,f)=>{ set(a,{o:1-f, sc:1-0.18*f, bl:6*f, z:2}); set(b,{o:f, sc:0.85+0.15*f, bl:6*(1-f), z:1}); },
+    // 2 Iris reveal
+    (a,b,f)=>{ const r=ease(f)*85; set(a,{o:1, sc:1-0.04*f, z:1}); set(b,{o:1, sc:1, z:2, clip:`circle(${r}% at 50% 50%)`}); },
+    // 3 Curtain rise
+    (a,b,f)=>{ const g=ease(f); set(a,{o:1, sc:1-0.06*g, bl:2*g, z:1}); set(b,{o:1, y:(1-g)*100, z:2}); },
+    // 4 Portal zoom
+    (a,b,f)=>{ const g=ease(f); set(a,{o:1-g, sc:1+1.6*g, bl:6*g, z:2}); set(b,{o:g, sc:0.2+0.8*g, z:1}); },
+    // 5 Rack focus
+    (a,b,f)=>{ set(a,{o:1-f, bl:10*f, z:2}); set(b,{o:f, bl:10*(1-f), z:1}); },
+    // 6 Shutter split (open from centre line)
+    (a,b,f)=>{ const g=ease(f); const inset=(1-g)*50; set(a,{o:1, sc:1-0.05*g, z:1}); set(b,{o:1, z:2, clip:`inset(0 ${inset}% round 0)`}); },
+  ];
+
+  let smooth = 0, raf = 0;
+  function render(p) {
+    slides.forEach(reset);
+    const idx = Math.max(0, Math.min(N-2, Math.floor(p)));
+    let f = Math.max(0, Math.min(1, p - idx));
+    // Steepen: near-settled for most of the range, muddy middle passes fast.
+    f = f*f*f*(f*(f*6 - 15) + 10);          // smootherstep
+    const fx = FX[idx % FX.length];
+    fx(slides[idx], slides[idx+1], f);
+    if (f < 0.001) { reset(slides[idx+1]); set(slides[idx], { o:1, z:2 }); }
+    // HUD
+    const cur = Math.round(p);
+    document.getElementById('tname').textContent = TRANS[Math.min(idx, TRANS.length-1)][0];
+    dots.forEach((d,i)=> d.classList.toggle('on', i === cur));
+  }
+  function loop() {
+    const target = window.scrollY / window.innerHeight;
+    smooth += (target - smooth) * 0.12;         // eased scroll → buttery transitions
+    if (Math.abs(target - smooth) < 0.0004) smooth = target;
+    render(smooth);
+    raf = requestAnimationFrame(loop);
+  }
+  loop();
+  addEventListener('resize', () => render(smooth));
+</script>
+</body>
+</html>

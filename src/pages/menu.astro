@@ -1,0 +1,241 @@
+---
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+
+const cats = [
+  { id: 'food', label: 'Food', note: 'From the kitchen' },
+  { id: 'bar', label: 'Cocktails', note: 'From the bar' },
+  { id: 'beverages', label: 'Beverages', note: 'Zero-proof & more' },
+];
+
+// Real menu-card images shipped in public/menu/<cat>/.
+const cards: Record<string, string[]> = Object.fromEntries(
+  cats.map((c) => {
+    let files: string[] = [];
+    try { files = fs.readdirSync(`public/menu/${c.id}`).filter((f) => f.endsWith('.avif')).sort(); } catch {}
+    return [c.id, files.map((f) => `/menu/${c.id}/${f}`)];
+  })
+);
+const first = cats[0].id;
+---
+
+<Base title="Menu — TUBATA" description="The TUBATA menu — Pan-Asian plates, kebabs and a signature cocktail list. Pitampura, New Delhi.">
+  <section class="m-wrap">
+    <header class="m-head">
+      <p class="m-kicker">Pitampura &middot; New Delhi</p>
+      <h1 class="m-title">Menu</h1>
+      <p class="m-lede">Pan-Asian plates, kebabs from the fire, and a signature cocktail list. Pick a book, flip through, tap for full screen.</p>
+    </header>
+
+    <div class="m-tabs" role="tablist" aria-label="Menu sections">
+      {cats.map((c, i) => (
+        <button class="m-tab" data-tab={c.id} role="tab" aria-selected={i === 0 ? 'true' : 'false'}>
+          <span class="m-tab__label">{c.label}</span>
+          <span class="m-tab__note">{c.note}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="m-reader">
+      <button class="m-arrow m-arrow--prev" data-prev aria-label="Previous page">&lsaquo;</button>
+      <div class="m-book" data-book>
+        <figure class="m-page">
+          <img data-page-img src={cards[first][0]} alt="TUBATA menu" decoding="async" />
+          <button class="m-open" data-open aria-label="Open full screen"></button>
+        </figure>
+      </div>
+      <button class="m-arrow m-arrow--next" data-next aria-label="Next page">&rsaquo;</button>
+    </div>
+
+    <div class="m-meta">
+      <span class="m-count"><span data-count>1</span> / <span data-total>{cards[first].length}</span></span>
+      <button class="m-expand" data-open>View full screen</button>
+    </div>
+  </section>
+
+  <div class="m-fs" data-fs aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu viewer">
+    <button class="m-fs__close" data-fs-close aria-label="Close">&times;</button>
+    <button class="m-fs__nav m-fs__nav--prev" data-fs-prev aria-label="Previous">&lsaquo;</button>
+    <div class="m-fs__stage"><img data-fs-img src="" alt="TUBATA menu" /></div>
+    <button class="m-fs__nav m-fs__nav--next" data-fs-next aria-label="Next">&rsaquo;</button>
+    <p class="m-fs__count"><span data-fs-count>1</span> / <span data-fs-total>{cards[first].length}</span></p>
+  </div>
+
+  <script is:inline set:html={`window.__TUBATA_MENU__=${JSON.stringify(cards)};window.__TUBATA_FIRST__=${JSON.stringify(first)};`}></script>
+</Base>
+
+<style>
+  .m-wrap { max-width: var(--container); margin-inline: auto; padding: clamp(3rem, 8vh, 6rem) var(--gutter) var(--space-3xl); }
+  .m-head { text-align: center; margin-bottom: var(--space-2xl); }
+  .m-kicker { font-family: var(--font-sans); text-transform: uppercase; letter-spacing: .35em; font-size: .72rem; color: var(--c-brass); margin-bottom: var(--space-sm); }
+  .m-title { font-family: var(--font-serif); font-weight: 900; color: var(--c-bone); font-size: clamp(2.8rem, 9vw, 6rem); letter-spacing: .04em; line-height: 1; }
+  .m-lede { font-family: var(--font-sans); color: rgba(237, 228, 211, .72); margin-top: var(--space-sm); font-size: .95rem; max-width: 42ch; margin-inline: auto; }
+
+  .m-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-bottom: var(--space-2xl); }
+  .m-tab { display: flex; flex-direction: column; align-items: center; gap: .25rem; background: transparent; border: 1px solid rgba(176, 141, 87, .35); border-radius: 6px; padding: .7rem 1.6rem; cursor: pointer; transition: border-color .25s ease, background-color .25s ease; }
+  .m-tab__label { font-family: var(--font-serif); font-size: 1.2rem; color: var(--c-bone); }
+  .m-tab__note { font-family: var(--font-sans); text-transform: uppercase; letter-spacing: .18em; font-size: .6rem; color: var(--c-brass); }
+  .m-tab:hover { border-color: var(--c-brass); }
+  .m-tab[aria-selected='true'] { background: rgba(176, 141, 87, .12); border-color: var(--c-brass); }
+
+  /* Book reader */
+  .m-reader { display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 3vw, 2rem); }
+  .m-book { position: relative; perspective: 1800px; }
+  /* Stacked-page hint behind the visible page */
+  .m-book::before, .m-book::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 8px;
+    background: #e9e2d5; box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .8);
+  }
+  .m-book::before { transform: translate(6px, 7px) rotate(.6deg); opacity: .55; }
+  .m-book::after { transform: translate(12px, 13px) rotate(1.1deg); opacity: .3; }
+
+  .m-page {
+    position: relative; margin: 0; border-radius: 8px; overflow: hidden; background: #f4efe6;
+    box-shadow: 0 0 0 1px rgba(176, 141, 87, .35), 0 40px 90px -34px rgba(0, 0, 0, .9);
+  }
+  .m-page img {
+    display: block; width: auto; height: min(72vh, 900px); max-width: 86vw;
+    transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  .m-page.is-turning img { opacity: 0; }
+  .m-page.turn-next img { transform: translateX(-7%); }
+  .m-page.turn-prev img { transform: translateX(7%); }
+  .m-open { position: absolute; inset: 0; border: 0; background: transparent; cursor: zoom-in; width: 100%; height: 100%; }
+
+  .m-arrow {
+    flex: none; background: transparent; border: 1px solid rgba(176, 141, 87, .4); color: var(--c-bone);
+    width: 3.2rem; height: 3.2rem; border-radius: 50%; font-size: 1.7rem; line-height: 1; cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, opacity .2s ease;
+  }
+  .m-arrow:hover { background: rgba(176, 141, 87, .2); border-color: var(--c-brass); }
+
+  .m-meta { display: flex; align-items: center; justify-content: center; gap: var(--space-md); margin-top: var(--space-lg); }
+  .m-count { font-family: var(--font-sans); letter-spacing: .2em; font-size: .78rem; color: rgba(237, 228, 211, .7); }
+  .m-expand {
+    font-family: var(--font-sans); text-transform: uppercase; letter-spacing: .16em; font-size: .68rem;
+    color: var(--c-brass); background: transparent; border: 0; border-bottom: 1px solid rgba(176, 141, 87, .5);
+    padding: .2em 0; cursor: pointer; transition: color .2s ease, border-color .2s ease;
+  }
+  .m-expand:hover { color: var(--c-bone); border-color: var(--c-bone); }
+
+  /* Fullscreen viewer */
+  .m-fs { position: fixed; inset: 0; z-index: 300; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: var(--gutter); background: rgba(6, 1, 2, .95); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  .m-fs.is-open { opacity: 1; pointer-events: auto; }
+  .m-fs__stage { justify-self: center; display: grid; place-items: center; max-width: min(94vw, 760px); }
+  .m-fs__stage img { display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; border-radius: 8px; box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .9); transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .m-fs__stage.is-turning img { opacity: 0; }
+  .m-fs__stage.turn-next img { transform: translateX(-6%); }
+  .m-fs__stage.turn-prev img { transform: translateX(6%); }
+  .m-fs__close { position: absolute; top: 1.2rem; right: 1.6rem; z-index: 2; background: transparent; border: 0; color: var(--c-bone); font-size: 2.4rem; line-height: 1; cursor: pointer; opacity: .8; transition: opacity .2s ease, transform .2s ease; }
+  .m-fs__close:hover { opacity: 1; transform: scale(1.1); }
+  .m-fs__nav { z-index: 2; background: transparent; border: 1px solid rgba(176, 141, 87, .4); color: var(--c-bone); width: 3.2rem; height: 3.2rem; border-radius: 50%; font-size: 1.7rem; line-height: 1; cursor: pointer; opacity: .9; transition: background-color .2s ease; }
+  .m-fs__nav:hover { background: rgba(176, 141, 87, .2); }
+  .m-fs__count { position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); font-family: var(--font-sans); letter-spacing: .2em; font-size: .74rem; color: rgba(237, 228, 211, .75); }
+
+  @media (max-width: 700px) {
+    .m-arrow { position: fixed; bottom: 1.4rem; z-index: 40; background: rgba(13, 3, 4, .8); }
+    .m-arrow--prev { left: 1.2rem; }
+    .m-arrow--next { right: 1.2rem; }
+    .m-page img { height: auto; width: 100%; max-width: 90vw; }
+    .m-fs { grid-template-columns: 1fr; }
+    .m-fs__nav { position: absolute; top: 50%; transform: translateY(-50%); }
+    .m-fs__nav--prev { left: .6rem; }
+    .m-fs__nav--next { right: .6rem; }
+  }
+  @media (max-width: 640px) { .m-title { font-size: clamp(2.4rem, 12vw, 3.4rem); } }
+</style>
+
+<script>
+  const MENU = (window as any).__TUBATA_MENU__ as Record<string, string[]>;
+  let cat = (window as any).__TUBATA_FIRST__ as string;
+  let idx = 0;
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.m-tab'));
+  const page = document.querySelector<HTMLElement>('.m-page')!;
+  const pageImg = document.querySelector<HTMLImageElement>('[data-page-img]')!;
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const total = document.querySelector<HTMLElement>('[data-total]')!;
+
+  const fs = document.querySelector<HTMLElement>('[data-fs]')!;
+  const fsStage = fs.querySelector<HTMLElement>('.m-fs__stage')!;
+  const fsImg = fs.querySelector<HTMLImageElement>('[data-fs-img]')!;
+  const fsCount = fs.querySelector<HTMLElement>('[data-fs-count]')!;
+  const fsTotal = fs.querySelector<HTMLElement>('[data-fs-total]')!;
+
+  const list = () => MENU[cat];
+
+  async function swap(el: HTMLImageElement, holder: HTMLElement, src: string, dir: number) {
+    holder.classList.add('is-turning', dir < 0 ? 'turn-prev' : 'turn-next');
+    try { const pre = new Image(); pre.src = src; await pre.decode(); } catch {}
+    el.src = src;
+    requestAnimationFrame(() => {
+      holder.classList.remove('is-turning', 'turn-prev', 'turn-next');
+    });
+  }
+
+  function render(dir = 1) {
+    const src = list()[idx];
+    count.textContent = String(idx + 1);
+    fsCount.textContent = String(idx + 1);
+    swap(pageImg, page, src, dir);
+    if (fs.classList.contains('is-open')) swap(fsImg, fsStage, src, dir);
+  }
+
+  function go(delta: number) {
+    const n = list().length;
+    idx = (idx + delta + n) % n;
+    render(delta);
+  }
+
+  function setCat(next: string) {
+    cat = next; idx = 0;
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === next)));
+    total.textContent = String(list().length);
+    fsTotal.textContent = String(list().length);
+    render(1);
+  }
+
+  function openFs() {
+    fsImg.src = list()[idx];
+    fsCount.textContent = String(idx + 1);
+    fs.classList.add('is-open');
+    fs.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeFs() {
+    fs.classList.remove('is-open');
+    fs.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => setCat(t.dataset.tab!)));
+  document.querySelector('[data-prev]')!.addEventListener('click', () => go(-1));
+  document.querySelector('[data-next]')!.addEventListener('click', () => go(1));
+  document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', openFs));
+  fs.querySelector('[data-fs-close]')!.addEventListener('click', closeFs);
+  fs.querySelector('[data-fs-prev]')!.addEventListener('click', () => go(-1));
+  fs.querySelector('[data-fs-next]')!.addEventListener('click', () => go(1));
+  fs.addEventListener('click', (e) => { if (e.target === fs) closeFs(); });
+
+  document.addEventListener('keydown', (e) => {
+    const open = fs.classList.contains('is-open');
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'Escape' && open) closeFs();
+  });
+
+  // Swipe (touch) on page + fullscreen
+  let sx = 0;
+  function touchStart(e: TouchEvent) { sx = e.changedTouches[0].clientX; }
+  function touchEnd(e: TouchEvent) {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1);
+  }
+  [page, fsStage].forEach((el) => {
+    el.addEventListener('touchstart', touchStart, { passive: true });
+    el.addEventListener('touchend', touchEnd, { passive: true });
+  });
+
+  total.textContent = String(list().length);
+  fsTotal.textContent = String(list().length);
+</script>

@@ -1,0 +1,181 @@
+---
+---
+
+<header class="site-nav">
+  <div class="site-nav__inner container">
+    <a href="/" class="site-nav__brand" aria-label="TUBATA — home">
+      <img src="/img/logo-mark.png" alt="TUBATA" width="120" height="120" />
+    </a>
+
+    <nav class="site-nav__links" aria-label="Primary">
+      <a href="/menu">Menu</a>
+      <a href="/gallery">Gallery</a>
+      <a href="https://wa.me/919211262640" rel="noopener" target="_blank">WhatsApp</a>
+    </nav>
+
+    <div class="site-nav__actions">
+      <a href="tel:+919211262640" class="btn-outline">Reserve</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Open menu"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="nav-menu" class="nav-panel" aria-label="Mobile">
+    <a href="/menu">Menu</a>
+    <a href="/gallery">Gallery</a>
+    <a href="https://wa.me/919211262640" rel="noopener" target="_blank">WhatsApp</a>
+  </nav>
+</header>
+
+<style>
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, rgba(13, 3, 4, .85) 0%, rgba(13, 3, 4, 0) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background .4s ease, box-shadow .4s ease;
+  }
+
+  .site-nav.is-scrolled {
+    background: rgba(13, 3, 4, .92);
+    box-shadow: 0 1px 0 rgba(176, 141, 87, .18), 0 18px 40px -30px rgba(0, 0, 0, .9);
+  }
+
+  .site-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-md);
+  }
+
+  .site-nav__brand {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+  }
+
+  .site-nav__brand img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+
+  .site-nav__links {
+    display: none;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .site-nav__links a {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    font-size: .75rem;
+    letter-spacing: .14em;
+  }
+
+  .site-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .nav-toggle__bar {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--c-bone);
+  }
+
+  .nav-panel {
+    display: none;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--gutter) var(--space-lg);
+    background: var(--c-page);
+  }
+
+  .nav-panel a {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    font-size: .85rem;
+    letter-spacing: .14em;
+  }
+
+  .nav-panel.is-open {
+    display: flex;
+  }
+
+  @media (min-width: 760px) {
+    .site-nav__links {
+      display: flex;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .nav-panel {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const panel = document.getElementById('nav-menu');
+
+  if (toggle && panel) {
+    const close = () => {
+      panel.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+    };
+
+    const open = () => {
+      panel.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close menu');
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = panel.classList.contains('is-open');
+      isOpen ? close() : open();
+    });
+
+    panel.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).tagName === 'A') close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+  }
+</script>

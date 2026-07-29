@@ -1,0 +1,396 @@
+---
+import Base from '../layouts/Base.astro';
+import Beat from '../components/Beat.astro';
+---
+
+<Base title="TUBATA — Pan-Asian Lounge & Resto-Bar, Pitampura" fullBleed noFooter>
+  <div class="intro" data-intro aria-hidden="true">
+    <video src="/clips/logo-reveal.mp4?v=2" muted playsinline autoplay preload="auto"></video>
+  </div>
+
+  <div class="reel" data-reel>
+    <div class="reel__stage" data-reel-stage>
+      <section class="panel hero" data-panel data-hero>
+        <video
+          class="hero-bg"
+          src="/clips/hero.mp4?v=5"
+          poster="/img/hero-poster.jpg?v=5"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+          data-hero-video
+        ></video>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <h1>TUBATA</h1>
+          <span class="hero-rule" aria-hidden="true"></span>
+          <p class="hero-tagline">Pan-Asian &middot; Lounge &middot; Resto-Bar</p>
+          <a href="tel:+919211262640" class="btn-outline hero-cta">Reserve a table</a>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll</span>
+          <span class="scroll-cue__line"></span>
+        </div>
+      </section>
+
+      <div class="panel" data-panel data-fx="dissolve">
+        <Beat
+          index="01"
+          side="right"
+          kicker="The Habitat"
+          title="Into the<br>Wild"
+          sub="Red-lacquer jungle, onyx glow, a room that swallows the night."
+          meta="Pitampura · Level 4"
+          link={{ label: "Explore the space", href: "/gallery" }}
+          media={{ type: "video", src: "/clips/crystal-leopard.mp4", poster: "/clips/crystal-leopard-poster.jpg" }}
+          bg="/img/habitat-lounge.webp"
+          tint="rgba(59,107,74,.18)"
+        />
+      </div>
+
+      <div class="panel" data-panel data-fx="depth">
+        <Beat
+          index="02"
+          side="left"
+          kicker="Days"
+          title="Tiki<br>Revels"
+          sub="Feathers, hula and a floor that won't sit still — all afternoon."
+          meta="Sundays · daytime"
+          link={{ label: "See the days", href: "/gallery" }}
+          media={{ type: "video", src: "/clips/island-nights.mp4", poster: "/clips/island-nights-poster.jpg" }}
+          bg="/clips/island-nights-poster.jpg"
+          tint="rgba(230,190,74,.16)"
+        />
+      </div>
+
+      <div class="panel" data-panel data-fx="depth">
+        <Beat
+          index="03"
+          side="right"
+          kicker="Days"
+          title="Island<br>Brunch"
+          sub="Tiki-lamp towers and a tropical spread that runs all afternoon."
+          meta="Sundays · 12–4 pm"
+          link={{ label: "See the menu", href: "/menu" }}
+          media={{ type: "video", src: "/clips/island-brunch.mp4", poster: "/clips/island-brunch-poster.jpg" }}
+          bg="/img/day-lounge.webp"
+          tint="rgba(230,190,74,.16)"
+        />
+      </div>
+
+      <div class="panel" data-panel data-fx="depth">
+        <Beat
+          index="04"
+          side="left"
+          kicker="Nights"
+          title="Sufi<br>Nights"
+          sub="Qawwali and arabian dance, by candlelight and rose petal."
+          meta="Weekends · from 9 pm"
+          link={{ label: "Reserve the night", href: "tel:+919211262640" }}
+          media={{ type: "video", src: "/clips/sufi-nights.mp4", poster: "/clips/sufi-nights-poster.jpg" }}
+          bg="/clips/sufi-nights-poster.jpg"
+          tint="rgba(230,190,74,.14)"
+        />
+      </div>
+
+      <div class="panel" data-panel data-fx="iris">
+        <Beat
+          index="05"
+          side="right"
+          kicker="The Bar"
+          title="The Onyx<br>Bar"
+          sub="A glowing serpent of onyx, and cocktails with a little theatre."
+          meta="Cocktails · nightly"
+          link={{ label: "See the bar", href: "/gallery" }}
+          media={{ type: "video", src: "/clips/onyx-bar.mp4?v=2", poster: "/clips/onyx-bar-poster.jpg?v=2" }}
+          bg="/clips/onyx-bar-poster.jpg?v=2"
+          tint="rgba(230,190,74,.18)"
+        />
+      </div>
+
+      <div class="panel" data-panel data-fx="depth">
+        <Beat
+          index="06"
+          side="left"
+          kicker="Live"
+          title="Fire-Bar<br>Sessions"
+          sub="A violin over the flame bar, smoke curling off the marble."
+          meta="Nightly · till late"
+          link={{ label: "What's on", href: "/gallery" }}
+          media={{ type: "video", src: "/clips/fire-bar.mp4", poster: "/clips/fire-bar-poster.jpg" }}
+          bg="/clips/fire-bar-poster.jpg"
+          tint="rgba(180,85,46,.18)"
+        />
+      </div>
+
+      <div class="panel" data-panel data-fx="depth">
+        <Beat
+          index="07"
+          side="right"
+          kicker="Music"
+          title="DJ<br>Sets"
+          sub="Bass over the flame bar, till the floor gives out."
+          meta="Fri–Sun · late"
+          link={{ label: "What's on", href: "/gallery" }}
+          media={{ type: "video", src: "/clips/dj-fire.mp4", poster: "/clips/dj-fire-poster.jpg" }}
+          bg="/clips/dj-fire-poster.jpg"
+          tint="rgba(180,85,46,.18)"
+        />
+      </div>
+
+      <div class="panel" data-panel data-fx="depth">
+        <Beat
+          index="08"
+          side="left"
+          kicker="The Table"
+          title="The<br>Feast"
+          sub="Pan-Asian small plates and kebabs, kissed by fire and smoke."
+          meta="All day · till late"
+          link={{ label: "Explore the menu", href: "/menu" }}
+          media={{ type: "video", src: "/clips/feast-sushi.mp4", poster: "/clips/feast-sushi-poster.jpg" }}
+          bg="/clips/feast-sushi-poster.jpg"
+          tint="rgba(180,85,46,.16)"
+        />
+      </div>
+
+      <div class="panel" data-panel data-fx="portal">
+        <Beat
+          index="09"
+          side="right"
+          kicker="Signature"
+          title="The Black<br>Rose"
+          sub="A steel bloom beneath a sky of fibre-optic stars."
+          meta="Find it upstairs"
+          link={{ label: "See the space", href: "/gallery" }}
+          media={{ type: "video", src: "/clips/rose-starfield.mp4", poster: "/clips/rose-starfield-poster.jpg" }}
+          bg="/clips/rose-starfield-poster.jpg"
+          tint="rgba(230,190,74,.16)"
+        />
+      </div>
+
+      <section class="panel reserve" data-panel data-fx="dissolve" aria-labelledby="reserve-title">
+        <div class="reserve__inner">
+          <p class="reserve__kicker">Pitampura &middot; New Delhi</p>
+          <h2 class="reserve__title" id="reserve-title">Reserve<br>a table</h2>
+          <div class="reserve__cta">
+            <a href="tel:+919211262640" class="btn-outline">Call to book</a>
+            <a href="https://wa.me/919211262640" class="btn-outline" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <div class="reserve__meta">
+            <p>402, 4th Floor, RCUBE Central Mall, Pitampura, New Delhi 110034</p>
+            <p>Mon&ndash;Sun &middot; 12:00 PM &ndash; 12:30 AM <span>(to 1 AM weekends)</span></p>
+            <a href="https://www.instagram.com/tubata.india/" target="_blank" rel="noopener">@tubata.india</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="reel__track" data-reel-track aria-hidden="true"></div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/reel.ts';
+</script>
+
+<style>
+  /* ---- Intro (logo reveal, once per session) ---- */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--c-page);
+    display: grid;
+    place-items: center;
+    transition: opacity 1s ease;
+  }
+  .intro video { width: 100%; height: 100%; object-fit: cover; }
+  .intro.is-done { opacity: 0; pointer-events: none; }
+
+  /* ---- Reel: default is normal flow (mobile / reduced-motion / no-JS) ---- */
+  .reel__track { display: none; }
+
+  /* ---- Pinned reel (desktop + motion; html.reel-on set by reel.ts) ---- */
+  :global(html.reel-on) { scroll-snap-type: y mandatory; }
+  :global(html.reel-on) .reel__stage {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    z-index: 1;
+  }
+  :global(html.reel-on) .reel__track { display: block; position: relative; z-index: 0; }
+  :global(html.reel-on .snap-pt) {
+    display: block;
+    height: 100vh;
+    height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  :global(html.reel-on) .panel {
+    position: absolute;
+    inset: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+  }
+  :global(html.reel-on) .panel > * { width: 100%; height: 100%; }
+
+  /* ---- Hero ---- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(13, 3, 4, .55) 0%,
+      rgba(13, 3, 4, .35) 40%,
+      rgba(13, 3, 4, .85) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-inline: var(--gutter);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* reel stretches this to 100% height; keep content centred, not top-pinned */
+  }
+
+  .hero-content h1 {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(3.6rem, 12vw, 10.5rem);
+    letter-spacing: .16em;
+    color: var(--c-bone);
+  }
+
+  .hero-rule {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--c-brass);
+    margin-block: var(--space-md);
+  }
+
+  .hero-tagline {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: .35em;
+    font-size: .8rem;
+    color: var(--c-brass);
+  }
+
+  .hero-cta { margin-top: var(--space-xl); }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: var(--space-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .scroll-cue span:first-child {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: .3em;
+    font-size: .65rem;
+    color: var(--c-bone);
+    opacity: .7;
+  }
+
+  .scroll-cue__line {
+    position: relative;
+    width: 1px;
+    height: 2.5rem;
+    background: rgba(237, 228, 211, .25);
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-cue__line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, var(--c-brass), transparent);
+      animation: scroll-cue-travel 2.2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes scroll-cue-travel {
+    0% { top: -100%; }
+    100% { top: 100%; }
+  }
+
+  /* ---- Reserve close ---- */
+  .reserve {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background:
+      radial-gradient(80% 60% at 50% 40%, rgba(74, 14, 16, .55), transparent 70%),
+      var(--c-page);
+    padding: 14vh var(--gutter);
+  }
+  .reserve__inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); max-width: 40rem; }
+  .reserve__kicker {
+    font-family: var(--font-sans); text-transform: uppercase; letter-spacing: .35em;
+    font-size: .72rem; color: var(--c-brass);
+  }
+  .reserve__title {
+    font-family: var(--font-serif); font-weight: 900; line-height: .98;
+    font-size: clamp(3rem, 8vw, 6.5rem); color: var(--c-bone);
+  }
+  .reserve__cta { display: flex; gap: var(--space-sm); flex-wrap: wrap; justify-content: center; margin-top: var(--space-xs); }
+  .reserve__meta {
+    margin-top: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-2xs);
+    font-family: var(--font-sans); font-size: .82rem; color: rgba(237, 228, 211, .7); line-height: 1.6;
+  }
+  .reserve__meta span { opacity: .7; }
+  .reserve__meta a { color: var(--c-brass); text-decoration: underline; text-underline-offset: .2em; }
+
+  /* ---- Mobile: dial display type down so headlines breathe, not edge-to-edge ---- */
+  @media (max-width: 640px) {
+    .hero-content h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); letter-spacing: .06em; }
+    .hero-tagline { font-size: .6rem; letter-spacing: .14em; }
+    .reserve__title { font-size: clamp(2.2rem, 10vw, 3.4rem); }
+  }
+</style>

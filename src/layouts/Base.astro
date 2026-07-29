@@ -1,0 +1,48 @@
+---
+import '@fontsource/playfair-display/400.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/900.css';
+import '@fontsource/jost/300.css';
+import '@fontsource/jost/400.css';
+import '@fontsource/jost/500.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Hero pages are full-bleed under the fixed nav; other pages opt in to top clearance. */
+  fullBleed?: boolean;
+  /** Reel pages render their own footer as the last panel. */
+  noFooter?: boolean;
+}
+
+const {
+  title,
+  description = "TUBATA — Pan-Asian Lounge & Resto-Bar in Pitampura, New Delhi.",
+  fullBleed = false,
+  noFooter = false,
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0D0304" />
+    <link rel="icon" href="/img/logo.jpg" />
+  </head>
+  <body>
+    <Nav />
+    <main class={fullBleed ? undefined : 'has-nav-offset'}>
+      <slot />
+    </main>
+    {!noFooter && <Footer />}
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>
